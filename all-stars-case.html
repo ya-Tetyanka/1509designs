@@ -320,7 +320,8 @@
       font-size: 1.2rem;
       font-weight: 500;
       color: #5a6c7d;
-      min-width: 140px;
+      width: 300px;
+      min-width: 300px;
       flex-shrink: 0;
     }
 
@@ -556,6 +557,20 @@
     .slider-dot.active {
       background: #2c3e50;
       transform: scaleX(1.08);
+    }
+
+    .slider-dot-mobile {
+      border: none;
+      background: rgba(44, 62, 80, 0.22);
+      height: 2px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .slider-dot-mobile.active {
+      background: #2c3e50;
+      transform: scaleX(1.04);
     }
 
     /* FULL WIDTH IMAGE */
@@ -975,7 +990,7 @@
 
       .project-title { font-size: 1.5rem; }
       .project-subtitle { font-size: 1.1rem; }
-      .meta-label { min-width: 120px; font-size: 1.1rem; }
+      .meta-label { width: 220px; min-width: 220px; font-size: 1.1rem; }
       .meta-tag { font-size: 1.1rem; padding: 5px 12px; }
 
       .case-paragraph { font-size: 1.1rem; }
@@ -986,13 +1001,22 @@
         gap: 3px;
       }
 
+      .grid-3x3-item:nth-child(1) { order: 1; }
+      .grid-3x3-item:nth-child(2) { order: 4; }
+      .grid-3x3-item:nth-child(3) { order: 2; }
+      .grid-3x3-item:nth-child(4) { order: 3; }
+      .grid-3x3-item:nth-child(5) { order: 5; }
+      .grid-3x3-item:nth-child(6) { order: 7; }
+      .grid-3x3-item:nth-child(7) { order: 8; }
+      .grid-3x3-item:nth-child(8) { order: 6; }
+      .grid-3x3-item:nth-child(9) { order: 9; }
+
       .two-col-grid {
         grid-template-columns: 1fr;
         gap: 3px;
       }
 
       .slider-wrapper {
-        height: 400px;
         display: none;
       }
 
@@ -1000,7 +1024,7 @@
         display: block;
         position: relative;
         width: 100%;
-        height: 400px;
+        height: 420px;
         overflow: hidden;
         background: transparent;
       }
@@ -1025,18 +1049,17 @@
       }
 
       .slider-track-mobile {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0;
+        display: flex;
         height: 100%;
         width: 100%;
-        overflow-y: auto;
-        scroll-behavior: smooth;
+        transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        will-change: transform;
       }
 
       .slider-item-mobile {
+        flex: 0 0 100%;
         width: 100%;
-        height: 200px;
+        height: 100%;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1050,12 +1073,19 @@
         object-fit: cover;
         object-position: center;
         display: block;
-        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
 
-      .slider-item-mobile:hover img {
-        transform: scale(1.02);
-        filter: brightness(1.05);
+      .slider-dots-mobile {
+        display: flex;
+        justify-content: flex-start;
+        gap: 12px;
+        width: 100%;
+        padding: 18px 0 0;
+        box-sizing: border-box;
+      }
+
+      .slider-dot-mobile {
+        width: 42px;
       }
 
       #sliderDots {
@@ -1073,7 +1103,7 @@
       .slider-dots { padding: 0 0 30px; }
 
       .meta-row { flex-direction: column; gap: 8px; }
-      .meta-label { min-width: auto; }
+      .meta-label { width: auto; min-width: auto; }
 
       .hero-black { padding: 120px 15px 70px; }
       .case-paragraph { font-size: 1rem; }
@@ -1089,7 +1119,6 @@
       }
 
       .slider-wrapper {
-        height: 280px;
         display: none;
       }
 
@@ -1098,12 +1127,18 @@
         height: 300px;
       }
 
-      .slider-track-mobile {
-        grid-template-columns: 1fr;
+      .slider-item-mobile {
+        height: 100%;
       }
 
-      .slider-item-mobile {
-        height: 150px;
+      .slider-dots-mobile {
+        width: 100%;
+        gap: 10px;
+      }
+
+      .slider-dot-mobile {
+        flex: 1 1 0;
+        width: auto;
       }
 
       #sliderDots {
@@ -1330,6 +1365,15 @@
           </div>
         </div>
       </div>
+
+      <div class="slider-dots-mobile" id="sliderDotsMobile" aria-label="Mobile slider navigation">
+        <button class="slider-dot-mobile active" data-index="0" aria-label="Go to mobile slide 1" aria-current="true"></button>
+        <button class="slider-dot-mobile" data-index="1" aria-label="Go to mobile slide 2"></button>
+        <button class="slider-dot-mobile" data-index="2" aria-label="Go to mobile slide 3"></button>
+        <button class="slider-dot-mobile" data-index="3" aria-label="Go to mobile slide 4"></button>
+        <button class="slider-dot-mobile" data-index="4" aria-label="Go to mobile slide 5"></button>
+        <button class="slider-dot-mobile" data-index="5" aria-label="Go to mobile slide 6"></button>
+      </div>
     </div>
 
     <!-- SLIDER DOTS - CENTERED WITH TEXT WIDTH -->
@@ -1386,7 +1430,10 @@
 
     <!-- FULL WIDTH IMAGE -->
     <div class="fullwidth-image reveal-on-scroll">
-      <img src="AS_How_it_w.png" alt="All Stars how it works" />
+      <picture>
+        <source media="(max-width: 480px)" srcset="AS_How_it_w_mobile.png" />
+        <img src="AS_How_it_w.png" alt="All Stars how it works" />
+      </picture>
     </div>
 
     <div class="case-bottom-nav reveal-on-scroll">
@@ -1592,6 +1639,76 @@
         sliderWrapper.addEventListener('mouseenter', stopAutoPlay);
         sliderWrapper.addEventListener('mouseleave', startAutoPlay);
       }
+
+      const sliderTrackMobile = document.getElementById('sliderTrackMobile');
+      const sliderDotsMobile = document.querySelectorAll('.slider-dot-mobile');
+      const totalMobileSlides = sliderDotsMobile.length;
+      let currentMobileSlide = 0;
+      let sliderIntervalMobile;
+
+      function updateMobileSliderPosition() {
+        if (!sliderTrackMobile) return;
+        const offset = -currentMobileSlide * 100;
+        sliderTrackMobile.style.transform = `translateX(${offset}%)`;
+      }
+
+      function updateMobileDots() {
+        sliderDotsMobile.forEach((dot, index) => {
+          if (index === currentMobileSlide) {
+            dot.classList.add('active');
+            dot.setAttribute('aria-current', 'true');
+          } else {
+            dot.classList.remove('active');
+            dot.setAttribute('aria-current', 'false');
+          }
+        });
+      }
+
+      function goToMobileSlide(index) {
+        if (index < 0) index = totalMobileSlides - 1;
+        if (index >= totalMobileSlides) index = 0;
+        currentMobileSlide = index;
+        updateMobileSliderPosition();
+        updateMobileDots();
+      }
+
+      function nextMobileSlide() {
+        goToMobileSlide(currentMobileSlide + 1);
+      }
+
+      function startMobileAutoPlay() {
+        if (window.innerWidth <= 1024) {
+          sliderIntervalMobile = setInterval(nextMobileSlide, 4000);
+        }
+      }
+
+      function stopMobileAutoPlay() {
+        clearInterval(sliderIntervalMobile);
+      }
+
+      sliderDotsMobile.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+          stopMobileAutoPlay();
+          goToMobileSlide(index);
+          startMobileAutoPlay();
+        });
+      });
+
+      updateMobileSliderPosition();
+      updateMobileDots();
+      startMobileAutoPlay();
+
+      const sliderWrapperMobile = document.querySelector('.slider-wrapper-mobile');
+      if (sliderWrapperMobile) {
+        sliderWrapperMobile.addEventListener('mouseenter', stopMobileAutoPlay);
+        sliderWrapperMobile.addEventListener('mouseleave', startMobileAutoPlay);
+      }
+
+      window.addEventListener('resize', () => {
+        stopMobileAutoPlay();
+        updateMobileSliderPosition();
+        startMobileAutoPlay();
+      });
 
       const revealItems = document.querySelectorAll('.reveal-on-scroll');
       if ('IntersectionObserver' in window) {

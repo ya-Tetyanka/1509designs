@@ -309,6 +309,16 @@
             padding: 0 40px;
         }
 
+        .selected-work-intro {
+            margin-top: 0;
+            margin-bottom: 28px;
+            padding-top: 0;
+        }
+
+        .selected-work-intro .about-title {
+            margin-bottom: 0;
+        }
+
         .project-title {
             font-family: 'Outfit', sans-serif;
             font-size: 2.8rem;
@@ -354,7 +364,8 @@
             font-size: 1.2rem;
             font-weight: 500;
             color: #5a6c7d;
-            min-width: 140px;
+            width: 300px;
+            min-width: 300px;
             flex-shrink: 0;
         }
 
@@ -565,7 +576,7 @@
             .project-info { padding: 0 20px; }
             .project-title { font-size: 1.5rem; }
             .project-subtitle { font-size: 1.1rem; }
-            .meta-label { min-width: 120px; font-size: 1.1rem; }
+            .meta-label { width: 220px; min-width: 220px; font-size: 1.1rem; }
             .meta-tag { font-size: 1.1rem; padding: 5px 12px; }
             .content { padding-top: 120px; }
             .about-section { padding: 0 20px; }
@@ -585,7 +596,7 @@
             .hero-section { padding: 0 15px; }
             .project-info { padding: 0 15px; }
             .meta-row { flex-direction: column; gap: 8px; }
-            .meta-label { min-width: auto; }
+            .meta-label { width: auto; min-width: auto; }
             .about-section { padding: 0 15px; }
             .about-title { font-size: 1.8rem; }
             .about-text { font-size: 1rem; }
@@ -654,7 +665,7 @@
 
         <!-- Portfolio sections -->
         <div class="portfolio-section">
-            <h2 class="about-title">Selected Work</h2>
+            <div class="project-info selected-work-intro"><h2 class="about-title">Selected Work</h2></div>
             <!-- Project 1 -->
             <div class="featured-project reveal-on-scroll">
                 <a href="all-stars-case.html" class="project-link" aria-label="Open All Stars case study">
@@ -864,6 +875,22 @@
             }
 
             const headerNav = document.getElementById('headerNav');
+
+            document.querySelectorAll('.project-video').forEach((video) => {
+                video.muted = true;
+                video.defaultMuted = true;
+                video.playsInline = true;
+                video.setAttribute('playsinline', '');
+                video.setAttribute('webkit-playsinline', '');
+                video.setAttribute('autoplay', '');
+                video.setAttribute('muted', '');
+                video.setAttribute('preload', 'auto');
+                video.removeAttribute('controls');
+                const playPromise = video.play();
+                if (playPromise && typeof playPromise.catch === 'function') {
+                    playPromise.catch(() => {});
+                }
+            });
 
             const burgerBtn = document.getElementById('burgerBtn');
             const menuOverlay = document.getElementById('menuOverlay');
